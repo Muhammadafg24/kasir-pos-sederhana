@@ -1,0 +1,13 @@
+id,nama,kategori,harga,stok
+prd-beras,Beras 5 kg,Sembako,68000,20
+prd-gula,Gula Pasir 1 kg,Sembako,17500,35
+prd-minyak,Minyak Goreng 1 L,Sembako,19000,28
+prd-telur,Telur Ayam 1 kg,Sembako,27000,15
+prd-kopi,Kopi Sachet,Minuman,2000,120
+prd-teh,Teh Celup Isi 25,Minuman,6500,40
+prd-susu,Susu UHT 250 ml,Minuman,7500,4
+prd-mie,Mie Instan Goreng,Makanan,3500,90
+prd-roti,Roti Tawar,Makanan,15000,12
+prd-sabun,Sabun Mandi Batang,Kebutuhan Rumah,4500,50
+prd-deterjen,Deterjen Sachet,Kebutuhan Rumah,1000,200
+prd-tisu,Tisu Wajah 180 Sheet,Kebutuhan Rumah,11000,3
