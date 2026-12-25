@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kasir POS Sederhana — Muhammad Aditiya Fieri Gunawan</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <h1>Kasir POS Sederhana</h1>
+    <p class="sub">Buat toko kecil / UMKM — produk, transaksi, stok, dan laporan harian dalam satu halaman.</p>
+  </div>
+  <div class="ringkasan-hari" id="ringkasanHari"></div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab aktif" data-tab="kasir">Kasir</button>
+  <button class="tab" data-tab="produk">Produk</button>
+  <button class="tab" data-tab="riwayat">Riwayat Transaksi</button>
+  <button class="tab" data-tab="laporan">Laporan</button>
+</nav>
+
+<p class="pesan" id="pesan" hidden></p>
+
+<!-- ===== KASIR ===== -->
+<section id="tab-kasir" class="panel aktif">
+  <div class="layout-kasir">
+    <div class="katalog">
+      <div class="toolbar">
+        <input type="search" id="cari" placeholder="Cari produk...">
+        <select id="filterKategori"></select>
+      </div>
+      <div class="grid-produk" id="gridProduk"></div>
+    </div>
+
+    <aside class="keranjang">
+      <h2>Keranjang</h2>
+      <div id="isiKeranjang"></div>
+      <div class="total-baris"><span>Total</span><strong id="totalBelanja">Rp0</strong></div>
+      <label>Metode bayar
+        <select id="metode">
+          <option>Tunai</option>
+          <option>QRIS</option>
+          <option>Transfer</option>
+          <option>E-Wallet</option>
+        </select>
+      </label>
+      <label>Uang bayar (Rp)
+        <input type="number" id="bayar" min="0" step="500" placeholder="0">
+      </label>
+      <div class="uang-cepat" id="uangCepat"></div>
+      <div class="total-baris"><span>Kembalian</span><strong id="kembalian">Rp0</strong></div>
+      <button class="btn-utama" id="btnCheckout">Bayar &amp; Simpan Transaksi</button>
+      <button class="btn-halus" id="btnKosongkan">Kosongkan keranjang</button>
+    </aside>
+  </div>
+</section>
+
+<!-- ===== PRODUK ===== -->
+<section id="tab-produk" class="panel">
+  <div class="layout-produk">
+    <form id="formProduk" class="kartu">
+      <h2 id="judulFormProduk">Tambah Produk</h2>
+      <input type="hidden" id="pId">
+      <label>Nama produk <input id="pNama" required placeholder="Contoh: Gula Pasir 1 kg"></label>
+      <label>Kategori <input id="pKategori" placeholder="Sembako / Minuman / ..." list="listKategori">
+        <datalist id="listKategori"></datalist>
+      </label>
+      <label>Harga jual (Rp) <input id="pHarga" type="number" min="0" step="100" required></label>
+      <label>Stok <input id="pStok" type="number" min="0" step="1" required></label>
+      <button class="btn-utama" type="submit" id="btnSimpanProduk">Simpan Produk</button>
+      <button class="btn-halus" type="button" id="btnBatalEdit" hidden>Batal edit</button>
+    </form>
+
+    <div class="kartu">
+      <div class="toolbar">
+        <h2>Daftar Produk</h2>
+        <button class="btn-halus" id="btnCsvProduk">Unduh CSV Produk</button>
+      </div>
+      <div class="tabel-bungkus">
+        <table>
+          <thead><tr><th>Nama</th><th>Kategori</th><th>Harga</th><th>Stok</th><th></th></tr></thead>
+          <tbody id="tabelProduk"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RIWAYAT ===== -->
+<section id="tab-riwayat" class="panel">
+  <div class="kartu">
+    <div class="toolbar">
+      <h2>Riwayat Transaksi</h2>
+      <button class="btn-halus" id="btnCsvTransaksi">Unduh CSV Transaksi</button>
+    </div>
+    <div id="daftarTransaksi"></div>
+  </div>
+</section>
+
+<!-- ===== LAPORAN ===== -->
+<section id="tab-laporan" class="panel">
+  <div class="grid-stat" id="gridStat"></div>
+  <div class="layout-laporan">
+    <div class="kartu">
+      <h2>Penjualan 7 Hari Terakhir</h2>
+      <div id="grafik7Hari"></div>
+    </div>
+    <div class="kartu">
+      <h2>Produk Terlaris</h2>
+      <div id="daftarTerlaris"></div>
+      <h2 style="margin-top:1.2rem">Stok Menipis (≤ 5)</h2>
+      <div id="daftarMenipis"></div>
+    </div>
+  </div>
+  <div class="kartu">
+    <h2>Data</h2>
+    <p class="sub">Semua data tersimpan di browser ini (localStorage), tidak dikirim ke mana-mana.</p>
+    <button class="btn-halus" id="btnReset">Reset ke data contoh</button>
+  </div>
+</section>
+
+<!-- Struk, hanya muncul saat cetak -->
+<div id="struk" aria-hidden="true"></div>
+
+<footer>
+  <p>Dibuat oleh Muhammad Aditiya Fieri Gunawan — proyek portofolio aplikasi kasir untuk UMKM.</p>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
